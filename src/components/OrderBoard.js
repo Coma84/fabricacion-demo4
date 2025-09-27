@@ -11,11 +11,18 @@ function OrderBoard() {
     fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vTpV5Asw_-PKfwdo5Pl-DuuqQJGNMs5haCyoolmfmKH7ADrD_ePmhbxSaP6xKJkk9urTirmZ2yITpTA/pub?output=csv')
       .then(response => response.text())
       .then(data => {
-        const lines = data.split('\n').slice(1);
-        const parsedOrders = lines.map((line, index) => {
+        const lines = data.split('\n').slice(1); // Ignora la primera línea (encabezado)
+        const parsedOrders = lines
+           .map((line, index) => {
           const [id, descripcion, horas] = line.split(',');
-          return { id: id || `ORD${index}`, descripcion, horas: parseFloat(horas) || 0 };
-        }).filter(order => order.id && order.descripcion);
+        if (!id || !descripcion) return null; // Ignora líneas vacías o incompletas
+          return {
+
+id: id.trim() || `ORD${index}`,
+            descripcion: descripcion.trim(),
+            horas: parseFloat(horas?.trim()) || 0
+          };
+
         setOrders(parsedOrders);
         setColumns({
           pendientes: parsedOrders,
@@ -93,3 +100,4 @@ function OrderBoard() {
 }
 
 export default OrderBoard;
+
