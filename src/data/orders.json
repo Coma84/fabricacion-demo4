@@ -1,0 +1,7 @@
+[
+  { "id": "ORD001", "descripcion": "Montaje inversor tipo A", "horas": 12.5 },
+  { "id": "ORD002", "descripcion": "Montaje inversor tipo B", "horas": 20 },
+  { "id": "ORD003", "descripcion": "Aplicación pasta térmica", "horas": 8 },
+  { "id": "ORD004", "descripcion": "Montaje inversor tipo C", "horas": 15 },
+  { "id": "ORD005", "descripcion": "Montaje inversor tipo D", "horas": 10 }
+]
